@@ -1,0 +1,31 @@
+{
+  "episode": 1,
+  "slug": "001-money-race",
+  "title": "10,000 a Day vs 1 Cent Doubled Daily: Which Hits 1 Million First? #shorts",
+  "description": "Two boxes race to 1,000,000. The left one gets +10,000 every single day. The right one starts with 1 cent and doubles every day. For weeks the right box looks hopeless... then compound growth kicks in.\n\nWhich one would you pick? Tell me in the comments.\n\n#shorts #simulation #compoundinterest #money #satisfying",
+  "hashtags": [
+    "#shorts",
+    "#simulation",
+    "#compoundinterest",
+    "#money",
+    "#satisfying"
+  ],
+  "video_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/001-money-race/video.mp4",
+  "cover_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/001-money-race/cover.jpg",
+  "language": "en",
+  "on_screen_language": "tr",
+  "needs_english_remake": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_sec": 44.6,
+    "codec": "h264+aac"
+  },
+  "ai_generated": true,
+  "made_for_kids": false,
+  "status": "ready",
+  "scheduled_at": null,
+  "notes": "On-screen text is Turkish; title, description and cover are English. Swap video.mp4 when the English version is rendered.",
+  "source_file": "merak-kanali/videolar/para_yarisi.mp4"
+}

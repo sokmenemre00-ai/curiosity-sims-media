@@ -1,0 +1,31 @@
+{
+  "episode": 2,
+  "slug": "002-last-ball-standing",
+  "title": "100 Balls, One Exit: Only the Last Ball Survives #shorts",
+  "description": "100 balls in 10 colors bounce inside a circle. When two balls collide, the slower one is eliminated. The last ball standing escapes through the locked exit.\n\nPick your color before it starts and tell me where it finished in the comments.\n\n#shorts #simulation #lastballstanding #satisfying #pickyourcolor",
+  "hashtags": [
+    "#shorts",
+    "#simulation",
+    "#lastballstanding",
+    "#satisfying",
+    "#pickyourcolor"
+  ],
+  "video_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/002-last-ball-standing/video.mp4",
+  "cover_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/002-last-ball-standing/cover.jpg",
+  "language": "en",
+  "on_screen_language": "tr",
+  "needs_english_remake": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration_sec": 47.4,
+    "codec": "h264+aac"
+  },
+  "ai_generated": true,
+  "made_for_kids": false,
+  "status": "ready",
+  "scheduled_at": null,
+  "notes": "On-screen text is Turkish; title, description and cover are English. Swap video.mp4 when the English version is rendered.",
+  "source_file": "merak-kanali/videolar/son_hayatta_kalan.mp4"
+}
