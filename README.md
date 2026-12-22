@@ -3,7 +3,7 @@
 Media for the **Curiosity Sims** short-video channel: "which side wins / which fills first" simulation Shorts and Reels.
 This repo only holds what a scheduler needs to post a video by URL. It is separate from every other channel's repo.
 
-**Before making any video, read [RULES.md](RULES.md)** (hook, retention and open-loop rules plus a 24-item checklist). Session instructions are in [CLAUDE.md](CLAUDE.md).
+**Before making any video, read [RULES.md](RULES.md)** (hook, retention and open-loop rules plus a 28-item checklist). Session instructions are in [CLAUDE.md](CLAUDE.md).
 
 ## Layout
 

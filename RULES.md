@@ -7,6 +7,33 @@ Kuralların bir kısmı veriye, bir kısmı türün başarılı kanallarına, bi
 
 ---
 
+## 0. Görsel kalite: 3D, sinematik, modern
+
+Emre'nin kuralı (22 Aralık 2026): videolar iki boyutlu, basit ve ilkel görünmeyecek; 3D, sinematik ve çağımıza uygun gelişmiş görsellerle yapılacak. Bu bölüm diğer bütün kurallardan önce gelir. **[karar]**
+
+V1. **Sahne gerçek 3D olarak render edilir.** Düz zemin üstünde düz daireler ya da kareler ana sahne olamaz. Sayaçlar, sorular ve olay yazıları 2D katman olarak üstüne eklenebilir ama cam panel, gölge ya da parlama ile sahneye uyumlu görünür.
+V2. **Işık:** en az bir ana ışık ve bir kenar (rim) ışığı, ya da bir HDRI ortam ışığı. Yumuşak gölgeler görünür. Tek düze, gölgesiz ışık yok.
+V3. **Malzeme:** fiziksel tabanlı (PBR) malzemeler; parlak, metalik, cam ya da dokulu yüzeyler. Zemin yansıtır ya da dokuludur. Düz, dokusuz tek renk yüzey ana nesnede kullanılmaz.
+V4. **Kamera:** hiçbir zaman tamamen sabit değildir; yavaş yaklaşma, yörünge ya da takip hareketi yapar. Her videoda en az 3 kamera kurgusu olur: açılışta genel plan, ortada takip, doruğa yakın plan. Yakın planlarda alan derinliği (bulanık arka plan) açıktır.
+V5. **Derinlik ve atmosfer:** ön plan ile arka plan ayrılır (sis, hafif hacimsel ışık ya da vinyet). Renk yönetimi AgX, ışık saçan yüzeylerde hafif parlama (bloom).
+V6. **Hareket:** hızlı nesnelerde hareket bulanıklığı (motion blur) açıktır. Hareket fizik gibi görünür: zıplama, yuvarlanma, çarpışma ivmesi.
+V7. **Olay efektleri:** eleme, çarpışma ve kazanma anlarında kıvılcım, parçalanma, ışık patlaması ya da şok dalgası gibi 3D efekt olur.
+V8. **Görüntü temizliği:** gürültü giderme sonrası karlanma, titreşim ve tırtıklı kenar görünmez. Birbirini izleyen 3 kare yan yana konup titreşim kontrol edilir.
+V9. **Stil:** koyu, şık zemin üstünde doygun takım renkleri; "premium ürün render'ı" görünümü. Çocuk oyunu ya da eski flash oyunu görünümü yok.
+V10. **Önce önizleme:** son render'dan önce %25 çözünürlükte kısa bir önizleme alınır, kamera ve ışık ona bakılarak düzeltilir.
+
+### Varsayılan üretim yolu (bu ortamda denendi)
+
+- **Araç:** Blender 5.3'ün Python modülü `bpy` (PyPI'dan `python3 -m pip install bpy`), **Cycles, CPU**. 22 Aralık 2026'da bu çalışma ortamında kuruldu ve çalıştı.
+- **EEVEE çalışmıyor:** ortamda GPU yok (Vulkan başlatılamadı), EEVEE render'ı çıktı vermedi. Bu yüzden yalnızca Cycles kullanılır.
+- **Ölçülen hız** (4 CPU çekirdeği, test sahnesi: 40 parlak top, ışık saçan halka, 2 alan ışığı, alan derinliği, AgX):
+  - 1080x1920, 32 örnek, gürültü giderme: kare başına yaklaşık **67 sn**.
+  - 720x1280 (%67), 8 örnek, gürültü giderme, en fazla 4 ışık sekmesi: kare başına yaklaşık **11 sn**, gözle görülür kalite farkı yok.
+- **Önerilen ayar:** 720x1280'de 8-16 örnekle render, ffmpeg ile `lanczos` ölçekleyerek 1080x1920'ye büyütme, 30 fps. 40 saniyelik bir video yaklaşık 1.200 kare, yani yaklaşık **3,5-4 saat** render demek. Render arka planda çalıştırılır ve ilerleme takip edilir.
+- **Yazılar:** ekran yazıları ve sayaçlar render'dan sonra PIL ya da ffmpeg ile 2D katman olarak keskin biçimde eklenir (V1'e uygun stilde).
+- **Fizik:** simülasyon Python'da hesaplanır (sonuç ve seed kontrolü için, kural 10), her nesnenin konumu Blender'da anahtar kareye yazılır. Böylece ekrandaki sonuç simülasyonun gerçek çıktısı olur (kural 50).
+- **Test script'i:** `/mnt/project-files/merak-kanali/scripts/test_3d_render.py`.
+
 ## 1. İlk kare ve ilk 1 saniye: kaydırmayı durdur
 
 1. **Siyah ekran, logo, fade-in, "hi guys" yok.** İlk kare zaten oyunun kendisi: sahne kurulu, taraflar görünür, bir şey hareket ediyor. **[veri]** Shorts'ta izleyicinin izlemeyi seçip seçmediğini YouTube "Chose to view / Swiped away" olarak ölçüyor; karar ilk anda veriliyor.
@@ -136,6 +163,10 @@ Yayından önce her madde işaretlenir ve sonuç `episode.json` içindeki `rules
 | 22 | Ekrandaki sayılar simülasyonun gerçek çıktısı | Script çıktısı |
 | 23 | 1080x1920, H.264 + AAC | ffprobe |
 | 24 | Historical What If'ten hiçbir dosya, hesap ya da araç kullanılmadı | Dosya yolları |
+| 25 | Sahne 3D render (Cycles), düz 2D şekil ana sahnede yok | Kareler |
+| 26 | Işıkta ana + kenar ışığı ya da HDRI, PBR malzeme, yansıtan ya da dokulu zemin | Kareler |
+| 27 | Kamera hareketli, en az 3 kamera kurgusu, yakın planda alan derinliği, hızlı nesnede hareket bulanıklığı | Zaman çizelgesi + kareler |
+| 28 | Olay anlarında 3D efekt var; gürültü, titreşim ve tırtık yok | Ardışık 3 kare |
 
 ---
 

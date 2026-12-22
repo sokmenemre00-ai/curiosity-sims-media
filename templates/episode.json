@@ -4,12 +4,21 @@
   "mechanic": "last-ball | fill-race | track-race | elimination-bracket | territory | other",
   "title": "Question or challenge, no spoiler #shorts",
   "description": "2-3 short lines: the setup and a side-picking comment question.\n\n#shorts #simulation",
-  "hashtags": ["#shorts", "#simulation"],
+  "hashtags": [
+    "#shorts",
+    "#simulation"
+  ],
   "video_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/000-short-name/video.mp4",
   "cover_url": "https://raw.githubusercontent.com/sokmenemre00-ai/curiosity-sims-media/main/episodes/000-short-name/cover.jpg",
   "language": "en",
   "on_screen_language": "en",
-  "format": {"width": 1080, "height": 1920, "fps": 60, "duration_sec": 0, "codec": "h264+aac"},
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration_sec": 0,
+    "codec": "h264+aac"
+  },
   "arc": {
     "setup": "0.0s - ...",
     "rise": "...",
@@ -44,7 +53,11 @@
       "21_no_off_putting_not_financial_advice": null,
       "22_numbers_from_simulation": null,
       "23_tech_format": null,
-      "24_no_what_if_assets": null
+      "24_no_what_if_assets": null,
+      "25_3d_render": null,
+      "26_light_materials": null,
+      "27_camera_dof_motion_blur": null,
+      "28_effects_clean_image": null
     }
   },
   "ai_generated": true,
