@@ -9,6 +9,14 @@
       "title": "$10,000 a Day vs 1 Cent Doubled: Who Hits $10 Million First? Wait for Day 26 #shorts",
       "status": "draft",
       "json": "episodes/001-money-race/episode.json"
+    },
+    {
+      "episode": 2,
+      "slug": "002-last-ball-standing",
+      "mechanic": "last-ball",
+      "title": "100 Balls, 1 Exit: Which Color Survives? Wait for the Rule Flip #shorts",
+      "status": "draft",
+      "json": "episodes/002-last-ball-standing/episode.json"
     }
   ]
 }

@@ -29,7 +29,7 @@ V10. **Önce önizleme:** son render'dan önce %25 çözünürlükte kısa bir �
 - **Ölçülen hız** (4 CPU çekirdeği, test sahnesi: 40 parlak top, ışık saçan halka, 2 alan ışığı, alan derinliği, AgX):
   - 1080x1920, 32 örnek, gürültü giderme: kare başına yaklaşık **67 sn**.
   - 720x1280 (%67), 8 örnek, gürültü giderme, en fazla 4 ışık sekmesi: kare başına yaklaşık **11 sn**, gözle görülür kalite farkı yok.
-- **Önerilen ayar:** 720x1280'de 8-16 örnekle render, ffmpeg ile `lanczos` ölçekleyerek 1080x1920'ye büyütme, 30 fps. 40 saniyelik bir video yaklaşık 1.200 kare, yani yaklaşık **3,5-4 saat** render demek. Render arka planda çalıştırılır ve ilerleme takip edilir.
+- **Önerilen ayar:** 720x1280'de 8-16 örnekle render, ffmpeg ile `lanczos` ölçekleyerek 1080x1920'ye büyütme, 30 fps. 30 saniyelik bir video 900 kare, yani yaklaşık **2,5-3 saat** render demek. Render arka planda çalıştırılır ve ilerleme takip edilir.
 - **Yazılar:** ekran yazıları ve sayaçlar render'dan sonra PIL ya da ffmpeg ile 2D katman olarak keskin biçimde eklenir (V1'e uygun stilde).
 - **Fizik:** simülasyon Python'da hesaplanır (sonuç ve seed kontrolü için, kural 10), her nesnenin konumu Blender'da anahtar kareye yazılır. Böylece ekrandaki sonuç simülasyonun gerçek çıktısı olur (kural 50).
 - **Test script'i:** `/mnt/project-files/merak-kanali/scripts/test_3d_render.py`.
@@ -99,7 +99,7 @@ V10. **Önce önizleme:** son render'dan önce %25 çözünürlükte kısa bir �
 
 ## 10. Uzunluk
 
-37. **Varsayılan hedef 25-45 saniye, üst sınır 59 saniye.** Kuruluş, tırmanış ve final için yeterli ama ölü zamana yer bırakmıyor. **[karar]** vidIQ'nun aktardığı 35 milyar görüntülemelik analize göre 13 ve 60 saniyelik Shorts öne çıkıyor; Opus Clip 15-30 saniyeyi öneriyor ama ikisi de "tek doğru süre yok" diyor. Kendi kanalımızın verisi gelince bu aralık güncellenir.
+37. **Her video 25-30 saniyedir.** Kuruluş, tırmanış ve final için yeterli ama ölü zamana yer bırakmıyor. **[karar]** (Emre, 26 Aralık 2026.) vidIQ'nun aktardığı 35 milyar görüntülemelik analize göre 13 ve 60 saniyelik Shorts öne çıkıyor; Opus Clip 15-30 saniyeyi öneriyor ama ikisi de "tek doğru süre yok" diyor. Kendi kanalımızın verisi gelince bu aralık güncellenir.
 38. **Her saniye bir işe yarar.** Bir bölüm çıkarılınca video anlaşılır kalıyorsa o bölüm çıkarılır. **[karar]**
 
 ## 11. Başlık, açıklama, kapak
@@ -154,7 +154,7 @@ Yayından önce her madde işaretlenir ve sonuç `episode.json` içindeki `rules
 | 13 | Doruk en fazla 1,5 sn uzatılmış, kazanan en az 1,5 sn görünüyor, sonuç kartı en fazla 3 sn | Zaman çizelgesi |
 | 14 | Son satır tarafa bağlı yorum sorusu; bitiş ekranı yok | Son kare |
 | 15 | Son kare başa bağlanıyor | İlk ve son kareyi yan yana koy |
-| 16 | Süre 25-45 sn (en fazla 59 sn) | ffprobe |
+| 16 | Süre 25-30 sn | ffprobe |
 | 17 | Başlık soru, sonucu vermiyor, en fazla 100 karakter, `#shorts` var | episode.json |
 | 18 | Kapak en fazla 5 kelime, kazanan yok, İngilizce | cover.jpg |
 | 19 | Ana mekanik son videoyla aynı değil ve son 5'te en fazla 1 kez | index.json |
@@ -180,3 +180,7 @@ Yayından önce her madde işaretlenir ve sonuç `episode.json` içindeki `rules
 - Kanal verileri (Riley Marbles, Last Ball Lab, Satisfying 2D Sims): vidIQ kanal sayfaları, Emre için hazırlanan "Simülasyon videoları izleniyor mu?" araştırmasında (22 Aralık 2026).
 
 Kanalın kendi verisi geldikçe (izlemeyi seçen oranı, ortalama izlenme yüzdesi, tekrar izleme) **[karar]** kuralları bu veriye göre güncellenir ve değişiklik bu dosyanın sonuna tarihle yazılır.
+
+## Değişiklikler
+
+- **26 Aralık 2026:** Video süresi 25-45 saniyeden (en fazla 59) 25-30 saniyeye indirildi (kural 37, kontrol 16). Emre'nin kararı.
